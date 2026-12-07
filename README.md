@@ -31,21 +31,16 @@ Contas APENAS para desenvolvimento (criadas na primeira execução com perfil `d
 ### Rota comum:
 - `/`: Página inicial.
 - `/login`: formulário de login.
-- `POST /logout`: encerra a sessão.
+- `/cadastro`: formulário de cadastro de aluno.
+- `/logout`: encerra a sessão.
 - `/painel`: redirecionamento segundo papel.
 
 ### Rota Aluno:
 - `/aluno`: Dashboard do aluno, exige `ROLE_ALUNO`.
-- `/treino`: Dashboard do aluno, exige `ROLE_ALUNO`.
-- `/aluno`: Dashboard do aluno, exige `ROLE_ALUNO`.
-- `/aluno`: Dashboard do aluno, exige `ROLE_ALUNO`.
+- `/treino`: Marcação dos treinos da ficha atual, exige `ROLE_ALUNO`.
+- `/aluno`: Perfil do aluno, exige `ROLE_ALUNO`.
+- `/treino`: Ficha do aluno, exige `ROLE_ALUNO`.
 
 - `/instrutor`: Dashboard do instrutor, exige `ROLE_INSTRUTOR`
 
-## Observações
 
-- As telas de fichas, execução, relatórios e cadastro são placeholders intencionais: os módulos serão implementados posteriormente.
-- PostgreSQL usa senha local de laboratório definida em `compose.yml`; mude credenciais antes de qualquer deploy.
-- O Bootstrap é carregado por CDN; internet é necessária para estilos externos.
-- Sem perfil dev não há contas automaticamente criadas.
-- As permissões por registro (cada instrutor só acessa seus alunos) serão desenvolvidas no módulo de vínculos, antes de expor dados pessoais.
