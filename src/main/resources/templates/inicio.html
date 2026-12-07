@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Academia | Sua evolução em movimento</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/6.0.0-alpha.2/dist/css/bootstrap.min.css}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.min.css}">
+
+    <!-- DataTables -->
+    <link rel="stylesheet" th:href="@{/webjars/datatables.net-dt/css/dataTables.dataTables.min.css}">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+</head>
+
+<body>
+    <nav class="navbar border-bottom">
+        <div class="container d-flex flex-wrap align-items-center gap-3 py-3">
+            <a class="navbar-brand fw-bold" th:href="@{/}">Tá<span class="texto-destaque">Pago</span></a>
+            <div class="ms-auto d-flex gap-3">
+                <a class="btn botao-secundario rounded-pill px-5 sm:px-7" th:href="@{/cadastro}">Cadastre-se</a>
+                <a class="btn botao-secundario rounded-pill px-5 sm:px-7" th:href="@{/login}">Entrar</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container">
+        <div class="row align-items-center py-12 lg:my-12 g-12">
+            <div class="lg:col-7"><span class="chamada">SUA JORNADA COMEÇA AQUI</span>
+                <h1 class="fs-5xl fw-bold lh-1 my-7">Treine com foco.<br><span class="texto-destaque">Evolua com
+                        dados.</span></h1>
+                <p class="fs-lg fw-light texto-secundario mb-7">Organize suas fichas, registre seus treinos sem complicação e
+                    acompanhe seu progresso. Para alunos e instrutores.</p><a
+                    class="btn botao-destaque btn-lg rounded-pill px-12" th:href="@{/login}">Acessar plataforma</a>
+                <p class="small texto-secundario mt-5">Primeira versão de desenvolvimento</p>
+            </div>
+            <div class="lg:col-5">
+                <div class="painel-apresentacao shadow-sm"><span class="texto-secundario">VISÃO GERAL</span>
+                    <h2 class="mt-7">Seu treino.<br>Seu ritmo.</h2>
+                    <div class="mt-12 cartao-resumo"><span>01 / PLANEJE</span><strong>Fichas organizadas</strong></div>
+                    <div class="cartao-resumo"><span>02 / REGISTRE</span><strong>Marcação em segundos</strong></div>
+                    <div class="cartao-resumo"><span>03 / EVOLUA</span><strong>Histórico e análises</strong></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <section class="container mb-12">
+        <div class="row g-5">
+            <div class="md:col-4">
+                <div class="cartao">
+                    <h5>Treinos simplificados</h5>
+                    <p>Marque o que fez, sem preencher formulários extensos.</p>
+                </div>
+            </div>
+            <div class="md:col-4">
+                <div class="cartao">
+                    <h5>Histórico preservado</h5>
+                    <p>Consulte fichas antigas e acompanhe suas sessões.</p>
+                </div>
+            </div>
+            <div class="md:col-4">
+                <div class="cartao">
+                    <h5>Visão de instrutores</h5>
+                    <p>Gerencie os treinos dos alunos autorizados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- jQuery -->
+    <script th:src="@{/webjars/jquery/dist/jquery.min.js}"></script>
+
+    <!-- Bootstrap JS -->
+    <script type="module"
+            th:src="@{/webjars/bootstrap/6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js}">
+    </script>
+
+    <!-- DataTables -->
+    <script th:src="@{/webjars/datatables.net/js/dataTables.min.js}"></script>
+
+    <!-- Chart.js -->
+    <script th:src="@{/webjars/chart.js/dist/chart.umd.js}"></script>
+
+    <!-- SweetAlert2 -->
+    <script th:src="@{/webjars/sweetalert2/dist/sweetalert2.all.min.js}"></script>
+
+    <!-- IMask -->
+    <script th:src="@{/webjars/imask/dist/imask.min.js}"></script>
+
+    <!-- SortableJS -->
+    <script th:src="@{/webjars/sortablejs/Sortable.min.js}"></script>
+</body>
+
+</html>

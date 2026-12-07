@@ -1,0 +1,192 @@
+:root {
+    color-scheme: dark;
+
+    /* 60% base, 30% superfícies, 10% destaque */
+    --cor-fundo: #141414;
+    --cor-superficie: #262626;
+    --cor-destaque: #F58504;
+    --cor-borda: #3A3A3A;
+    --cor-texto: #F5F5F5;
+    --cor-texto-secundario: #A3A3A3;
+    --cor-destaque-hover: color-mix(in srgb, var(--cor-destaque), var(--cor-texto) 12%);
+    --cor-destaque-ativo: color-mix(in srgb, var(--cor-destaque), var(--cor-fundo) 10%);
+}
+
+:root,
+:root[data-bs-theme="dark"] {
+    --bs-bg-body: var(--cor-fundo);
+    --bs-fg-body: var(--cor-texto);
+    --bs-fg-2: var(--cor-texto-secundario);
+    --bs-bg-1: var(--cor-superficie);
+    --bs-bg-2: var(--cor-superficie);
+    --bs-border-color: var(--cor-borda);
+}
+
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+.texto-destaque {
+    color: var(--cor-destaque);
+}
+
+.texto-secundario {
+    color: var(--cor-texto-secundario);
+}
+
+.chamada {
+    color: var(--cor-destaque);
+    font-size: .75rem;
+    letter-spacing: .17em;
+    font-weight: 800;
+}
+
+.painel-apresentacao,
+.cartao,
+.cartao-login,
+.cartao-erro {
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+}
+
+.painel-apresentacao {
+    border-radius: 1.75rem;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    min-height: 410px;
+}
+
+.painel-apresentacao h2 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.08;
+}
+
+.cartao-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    margin-top: .75rem;
+    padding: 1rem;
+    border-radius: .8rem;
+    background-color: var(--cor-fundo);
+}
+
+.cartao-resumo span {
+    color: var(--cor-texto-secundario);
+    font-size: .7rem;
+    letter-spacing: .1em;
+}
+
+.cartao {
+    height: 100%;
+    border-radius: 1rem;
+    padding: 1.6rem;
+}
+
+.cartao p {
+    color: var(--cor-texto-secundario);
+    margin: 0 0 .7rem;
+}
+
+.cartao-login {
+    width: 100%;
+    max-width: 430px;
+    border-radius: 1.5rem;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.cartao-erro {
+    width: 100%;
+    max-width: 550px;
+    border-radius: 1.25rem;
+}
+
+.codigo-erro {
+    font-size: clamp(5rem, 18vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.navbar-brand,
+.navbar-brand:hover,
+.navbar-brand:focus-visible {
+    color: var(--cor-texto);
+}
+
+.btn.botao-destaque,
+.btn.botao-secundario {
+    color: var(--bs-btn-color);
+    background-color: var(--bs-btn-bg);
+    border-color: var(--bs-btn-border-color);
+}
+
+.btn.botao-destaque {
+    --bs-btn-color: var(--cor-fundo);
+    --bs-btn-bg: var(--cor-destaque);
+    --bs-btn-border-color: var(--cor-destaque);
+    --bs-btn-hover-color: var(--cor-fundo);
+    --bs-btn-hover-bg: var(--cor-destaque-hover);
+    --bs-btn-hover-border-color: var(--cor-destaque-hover);
+    --bs-btn-active-color: var(--cor-fundo);
+    --bs-btn-active-bg: var(--cor-destaque-ativo);
+    --bs-btn-active-border-color: var(--cor-destaque-ativo);
+}
+
+.btn.botao-secundario {
+    --bs-btn-color: var(--cor-texto);
+    --bs-btn-bg: var(--cor-superficie);
+    --bs-btn-border-color: var(--cor-borda);
+    --bs-btn-hover-color: var(--cor-texto);
+    --bs-btn-hover-bg: var(--cor-borda);
+    --bs-btn-hover-border-color: var(--cor-texto-secundario);
+    --bs-btn-active-color: var(--cor-texto);
+    --bs-btn-active-bg: var(--cor-fundo);
+    --bs-btn-active-border-color: var(--cor-texto-secundario);
+}
+
+.btn:is(.botao-destaque, .botao-secundario):is(:hover, :focus-visible) {
+    color: var(--bs-btn-hover-color);
+    background-color: var(--bs-btn-hover-bg);
+    border-color: var(--bs-btn-hover-border-color);
+}
+
+.btn:is(.botao-destaque, .botao-secundario):active {
+    color: var(--bs-btn-active-color);
+    background-color: var(--bs-btn-active-bg);
+    border-color: var(--bs-btn-active-border-color);
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.btn-close:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+.form-control,
+.form-control:focus {
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    border-color: var(--cor-texto-secundario);
+}
+
+.form-control::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.form-control:focus {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--cor-destaque) 30%, transparent);
+}
+
+.progress {
+    background-color: var(--cor-borda);
+}
+
+.progress-bar {
+    color: var(--cor-fundo);
+    background-color: var(--cor-destaque);
+}

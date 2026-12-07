@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/dashboard}">
+
+<head>
+    <title>Meu Perfil</title>
+</head>
+
+<body>
+
+    <div layout:fragment="conteudo">
+
+        <section class="mb-7">
+            <h1 class="fw-bold mt-3">
+                Meu Perfil
+            </h1>
+
+            <p class="texto-secundario">
+                Suas informações pessoais e de treino estão disponíveis aqui.
+            </p>
+
+        </section>
+
+        <section class="aluno-cartoes">
+
+            <div class="aluno-cartao-principal" id="divPerfil">
+
+                <div class="cartao">
+                    <div class="perfil-cabecalho">
+                        <h4 id="nomeUsuario"><i class="bi bi-person-walking"></i> Patrick Caminhas Matos</h4>
+                        <div id="botoes">
+                            <button id="btnEditarPerfil" class="btn botao-destaque"><i class="bi bi-pencil-fill"></i>Editar Perfil</button>
+                        </div>
+                    </div>
+                    <div class="perfil-dados">
+                        <p id="idadeUsuario">Idade: 28 anos</p>
+                        <p id="alturaUsuario">Altura: 1,80m</p>
+                        <p id="pesoUsuario">Peso: 86,75 kg</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="divConquistas">
+
+                <div class="cartao">
+
+                    <h4>Conquistas</h4>
+
+                    <p>
+                        Suas Conquistas e medalhas estão disponíveis aqui.
+                    </p>
+                    <div id="conquistas" class="d-flex flex-wrap gap-3">
+
+                    </div>
+
+
+                </div>
+
+            </div>
+            <div class="aluno-cartao-principal" id="divEvolucao">
+
+                <div class="cartao">
+                    
+                    <h4><i class="bi bi-graph-up-arrow"></i> Minha evolução</h4>
+
+                    <p>
+                        Acompanhe métricas e relatórios.
+                    </p>
+
+                    <span class="badge selo-neutro">
+                        Em construção
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

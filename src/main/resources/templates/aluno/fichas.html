@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/dashboard}">
+
+<head>
+    <title>Minhas Fichas</title>
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+</head>
+
+<body>
+
+    <div layout:fragment="conteudo">
+
+        <section class="mb-7">
+            <h1 class="fw-bold mt-3">
+                Ficha Atual
+            </h1>
+
+            <p class="texto-secundario">
+                Sua área de treinos está pronta para
+                receber os primeiros registros.
+            </p>
+
+        </section>
+
+        <section class="aluno-cartoes">
+
+            <!-- Minhas fichas -->
+            <div class="aluno-cartao-principal">
+
+                <div class="cartao">
+                    <div id="botoes" class="ficha-acoes">
+                        <button type="button" id="btnNovaFicha" class="btn botao-destaque" aria-haspopup="dialog">
+                            Criar Nova Ficha
+                        </button>
+                        <button id="btnListarFichas" class="btn botao-secundario">
+                            Listar Fichas
+                        </button>
+                        <button id="btnEditarFicha" class="btn botao-secundario">
+                            Editar Ficha
+                        </button>
+                    </div>
+                    <div id="fichaAtual"></div>
+                </div>
+
+            </div>
+
+            <!-- Marcar treino -->
+            <div>
+
+                <div class="cartao">
+
+                    <h4>Marcar treino</h4>
+
+                    <p>
+                        Registre os exercícios realizados.
+                    </p>
+
+                    <span class="badge selo-neutro">
+                        Em construção
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Evolução -->
+            <div>
+
+                <div class="cartao">
+
+                    <h4>Minha evolução</h4>
+
+                    <p>
+                        Acompanhe métricas e relatórios.
+                    </p>
+
+                    <span class="badge selo-neutro">
+                        Em construção
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <dialog id="modalFicha" aria-labelledby="tituloModalFicha"
+                th:data-url-categorias="@{/api/fichas/categorias}">
+            <header class="d-flex align-items-center justify-content-between gap-5 mb-7">
+                <h2 id="tituloModalFicha" class="h4 mb-0">Nova ficha</h2>
+                <div class="d-flex gap-3">
+                    <button type="button" class="btn botao-destaque" disabled>Gravar</button>
+                    <button type="button" id="btnCancelarFicha" class="btn botao-secundario">Cancelar</button>
+                </div>
+            </header>
+            <p id="statusCatalogoFicha" role="status" class="texto-secundario" hidden></p>
+            <div id="treinosNovaFicha"></div>
+            <button type="button" id="btnAdicionarTreino" class="btn botao-destaque">Adicionar treino</button>
+        </dialog>
+
+        <dialog id="confirmarCancelamentoFicha" class="cartao" aria-labelledby="tituloCancelarFicha"
+                aria-describedby="mensagemCancelarFicha">
+            <h2 id="tituloCancelarFicha" class="h5">Cancelar nova ficha?</h2>
+            <p id="mensagemCancelarFicha">Os treinos e exercícios que você montou serão descartados.</p>
+            <form method="dialog" class="d-flex flex-wrap justify-content-end gap-3">
+                <button type="submit" value="continuar" class="btn botao-secundario" autofocus>Continuar editando</button>
+                <button type="submit" value="descartar" class="btn-solid theme-danger">Descartar ficha</button>
+            </form>
+        </dialog>
+
+        <template id="modeloTreinoFicha">
+            <section class="cartao mb-5">
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-5 mb-5">
+                    <h3 class="h5 mb-0 titulo-treino"></h3>
+                    <div class="d-flex flex-wrap align-items-end gap-3">
+                        <label class="form-label mb-0">
+                            Descanso (segundos)
+                            <input type="number" min="0" step="1" class="form-control descanso-treino">
+                        </label>
+                        <button type="button" class="btn-outline theme-danger btn-remover-treino">Remover treino</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered ficha-tabela tabela-montagem-ficha">
+                        <colgroup>
+                            <col class="col-categoria-ficha">
+                            <col>
+                            <col class="col-numero-ficha">
+                            <col class="col-numero-ficha">
+                            <col class="col-remover-ficha">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Exercício</th>
+                                <th scope="col">Séries</th>
+                                <th scope="col">Repetições</th>
+                                <th scope="col"><span class="visually-hidden">Remover exercício</span></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn botao-secundario btn-adicionar-exercicio">Adicionar exercício</button>
+            </section>
+        </template>
+
+        <template id="modeloExercicioFicha">
+            <tr>
+                <td><select class="form-control categoria-exercicio" aria-label="Categoria"></select></td>
+                <td>
+                    <select class="form-control exercicio-treino" aria-label="Exercício" disabled></select>
+                    <small class="status-exercicio texto-secundario" role="status" hidden></small>
+                </td>
+                <td><input class="form-control serie-exercicio" type="number" min="1" step="1" aria-label="Séries"></td>
+                <td><input class="form-control repeticoes-exercicio" type="number" min="1" step="1" aria-label="Repetições"></td>
+                <td class="text-center">
+                    <button type="button" class="btn-outline theme-danger btn-sm btn-remover-exercicio"
+                            aria-label="Remover exercício">&times;</button>
+                </td>
+            </tr>
+        </template>
+
+    </div>
+
+</body>
+
+</html>

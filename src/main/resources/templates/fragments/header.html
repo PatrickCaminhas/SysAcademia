@@ -1,0 +1,65 @@
+
+<!doctype html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+
+<header th:fragment="header"
+        class="painel-cabecalho border-bottom"
+        xmlns:th="http://www.thymeleaf.org">
+
+    <div class="container-fluid">
+
+        <div class="d-flex align-items-center justify-content-between gap-3">
+
+            <!-- Logo e menu mobile -->
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn botao-secundario lg:d-none"
+                        type="button"
+                        data-bs-toggle="drawer"
+                        data-bs-target="#sidebarMenu"
+                        aria-controls="sidebarMenu"
+                        aria-label="Abrir menu">
+
+                    <i class="bi bi-list" aria-hidden="true"></i>
+
+                </button>
+
+                <a class="navbar-brand fw-bold mb-0"
+                   th:href="@{/painel}">
+                    Tá<span class="texto-destaque">Pago</span>
+                </a>
+
+            </div>
+
+            <!-- Informações do usuário -->
+            <div class="d-flex align-items-center gap-3">
+
+                <span class="d-none sm:d-inline texto-secundario"
+                      th:text="${nome}">
+                    Usuário
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button class="btn botao-secundario btn-sm"
+                            type="submit">
+                        Sair
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+</body>
+</html>

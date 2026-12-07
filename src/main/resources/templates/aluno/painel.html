@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/dashboard}">
+
+<head>
+    <title>Painel do aluno</title>
+</head>
+
+<body>
+
+<main layout:fragment="conteudo">
+
+    <section class="mb-7">
+
+        <span class="chamada">PAINEL DO ALUNO</span>
+
+        <h1 class="fw-bold mt-3">
+            Olá, <span th:text="${nome}">Aluno</span>!
+        </h1>
+
+        <p class="texto-secundario">
+            Sua área de treinos está pronta para
+            receber os primeiros registros.
+        </p>
+
+    </section>
+
+    <section class="row g-5">
+
+        <!-- Minhas fichas -->
+        <div class="col-12 md:col-6 xl:col-4">
+
+            <div class="cartao">
+
+                <h4>Minhas fichas</h4>
+
+                <p>
+                    Consulte seus planos e treinos ativos.
+                </p>
+
+                <span class="badge selo-neutro">
+                    Em construção
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Marcar treino -->
+        <div class="col-12 md:col-6 xl:col-4">
+
+            <div class="cartao">
+
+                <h4>Marcar treino</h4>
+
+                <p>
+                    Registre os exercícios realizados.
+                </p>
+
+                <span class="badge selo-neutro">
+                    Em construção
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Evolução -->
+        <div class="col-12 md:col-6 xl:col-4">
+
+            <div class="cartao">
+
+                <h4>Minha evolução</h4>
+
+                <p>
+                    Acompanhe métricas e relatórios.
+                </p>
+
+                <span class="badge selo-neutro">
+                    Em construção
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

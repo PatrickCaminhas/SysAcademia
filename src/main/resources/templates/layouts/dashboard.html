@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title layout:title-pattern="$CONTENT_TITLE | TáPago">
+        TáPago
+    </title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/6.0.0-alpha.2/dist/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.min.css}">
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body class="pagina-painel">
+
+    <!-- Cabeçalho -->
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <!-- Estrutura principal -->
+    <div class="painel-estrutura">
+
+
+        <!-- Sidebar responsiva Bootstrap 6 -->
+        <dialog class="lg:drawer drawer-start painel-menu" tabindex="-1" id="sidebarMenu"
+            aria-labelledby="sidebarMenuLabel">
+
+            <!-- Cabeçalho exibido apenas no mobile -->
+            <div class="drawer-header lg:d-none">
+
+                <h5 class="drawer-title" id="sidebarMenuLabel"><b>
+                    Tá<span class="texto-destaque">Pago</span></b>
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Fechar menu">
+                </button>
+
+            </div>
+
+            <!-- Conteúdo do menu -->
+            <div class="drawer-body painel-menu-corpo">
+
+                <nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- Conteúdo de cada página -->
+        <main class="painel-conteudo">
+
+            <div class="container-fluid">
+
+                <div layout:fragment="conteudo">
+                    Conteúdo da página
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Rodapé -->
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    <!-- jQuery -->
+    <script th:src="@{/webjars/jquery/dist/jquery.min.js}"></script>
+
+    <!-- JavaScript do Bootstrap -->
+    <script type="module" th:src="@{/webjars/bootstrap/6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js}"></script>
+    <!-- JavaScript global -->
+    <script th:src="@{/js/global/util.js}"></script>
+    <script th:src="@{/js/global/dashboard.js}"></script>
+
+    <!-- JavaScript automático da página -->
+    <script th:if="${scriptPagina != null}" th:src="@{${scriptPagina}}">
+    </script>
+
+
+</body>
+
+</html>

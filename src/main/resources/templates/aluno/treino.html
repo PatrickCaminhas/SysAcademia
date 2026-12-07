@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/dashboard}">
+
+<head>
+    <title>Minhas Fichas</title>
+</head>
+
+<body>
+
+    <div layout:fragment="conteudo">
+
+        <section class="mb-7">
+            <h1 class="fw-bold mt-3">
+                Ficha Atual
+            </h1>
+
+            <p class="texto-secundario">
+                Sua área de treinos está pronta para
+                receber os primeiros registros.
+            </p>
+
+        </section>
+
+        <section class="aluno-cartoes">
+
+            <!-- Minhas fichas -->
+            <div class="aluno-cartao-principal">
+
+                <div class="cartao">
+                    <div id="botoes" class="ficha-acoes">
+                        <button id="btnNovaFicha" class="btn botao-destaque">Criar Nova Ficha</button>
+                        <button id="btnListarFichas" class="btn botao-secundario">Listar Fichas</button>
+                        <button id="btnEditarFicha" class="btn botao-secundario">Editar Ficha</button>
+                    </div>
+                    <div id="fichaAtual"></div>
+                </div>
+
+            </div>
+
+            <!-- Marcar treino -->
+            <div>
+
+                <div class="cartao">
+
+                    <h4>Marcar treino</h4>
+
+                    <p>
+                        Registre os exercícios realizados.
+                    </p>
+
+                    <span class="badge selo-neutro">
+                        Em construção
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Evolução -->
+            <div>
+
+                <div class="cartao">
+
+                    <h4>Minha evolução</h4>
+
+                    <p>
+                        Acompanhe métricas e relatórios.
+                    </p>
+
+                    <span class="badge selo-neutro">
+                        Em construção
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

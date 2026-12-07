@@ -1,0 +1,61 @@
+
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>404 - Página não encontrada | TáPago</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/6.0.0-alpha.2/dist/css/bootstrap.min.css}">
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+</head>
+
+<body class="min-vh-100 d-flex align-items-center justify-content-center p-5">
+
+    <main class="card cartao-erro shadow-sm p-7 md:p-12">
+
+        <div class="card-body text-center">
+
+            <a th:href="@{/}"
+               class="navbar-brand text-decoration-none fw-bold fs-xl">
+                Tá<span class="texto-destaque">Pago</span>
+            </a>
+
+            <div class="codigo-erro texto-destaque my-7">404</div>
+
+            <h1 class="h3 fw-bold mb-5">
+                Página não encontrada
+            </h1>
+
+            <p class="texto-secundario mb-7">
+                A página que você está procurando não existe
+                ou o endereço informado está incorreto.
+            </p>
+
+            <a th:href="@{/painel}"
+               class="btn botao-destaque px-7 py-3">
+                Voltar ao painel
+            </a>
+
+            <div class="mt-5">
+                <a th:href="@{/}"
+                   class="texto-secundario text-decoration-none">
+                    Ir para página inicial
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

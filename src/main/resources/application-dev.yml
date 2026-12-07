@@ -1,0 +1,6 @@
+# Use SOMENTE localmente: cria contas de demonstração na inicialização.
+app:
+  demo:
+    enabled: true
+    aluno-password: ${DEMO_ALUNO_PASSWORD:Aluno@123}
+    instrutor-password: ${DEMO_INSTRUTOR_PASSWORD:Instrutor@123}

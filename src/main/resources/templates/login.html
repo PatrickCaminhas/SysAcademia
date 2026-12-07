@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Entrar | TáPago+</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/6.0.0-alpha.2/dist/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+</head>
+
+<body>
+    <main class="container d-flex min-vh-100 align-items-center justify-content-center">
+        <div class="cartao-login shadow-sm"><a class="navbar-brand text-decoration-none fw-bold fs-xl"
+                th:href="@{/}">Tá<span class="texto-destaque">Pago+</span></a>
+            <h1 class="fw-bold mt-7 mb-3">Bem-vindo de volta</h1>
+            <p class="texto-secundario mb-7">Entre para continuar sua evolução.</p>
+            <div th:if="${param.error}" class="alert theme-danger mb-5" role="alert">E-mail ou senha inválidos.</div>
+            <div th:if="${param.logout}" class="alert theme-success mb-5" role="alert">Você saiu da sua conta.</div>
+            <form th:action="@{/login}" method="post">
+                <div class="mb-5"><label for="username" class="form-label">E-mail</label><input
+                        class="form-control form-control-lg" type="email" id="username" name="username"
+                        autocomplete="username" required></div>
+                <div class="mb-7"><label for="password" class="form-label">Senha</label><input
+                        class="form-control form-control-lg" type="password" id="password" name="password"
+                        autocomplete="current-password" required></div><button class="btn botao-destaque btn-lg w-100"
+                    type="submit">Entrar</button>
+            </form>
+            <p class="text-center small texto-secundario mt-7 mb-0">Cadastro de usuários será implementado na próxima
+                etapa.</p>
+        </div>
+    </main>
+</body>
+
+</html>

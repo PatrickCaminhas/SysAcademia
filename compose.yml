@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: academia
+      POSTGRES_USER: academia
+      POSTGRES_PASSWORD: academia_local
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - academia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U academia -d academia"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  dbgate:
+    image: dbgate/dbgate
+    restart: unless-stopped
+    environment:
+      CONNECTIONS: academia
+      LABEL_academia: Academia
+      ENGINE_academia: postgres@dbgate-plugin-postgres
+      SERVER_academia: db
+      PORT_academia: "5432"
+      DATABASE_academia: academia
+      USER_academia: academia
+      PASSWORD_academia: academia_local
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - academia_dbgate_data:/root/.dbgate
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  academia_pgdata:
+  academia_dbgate_data:

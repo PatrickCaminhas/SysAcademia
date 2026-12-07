@@ -1,0 +1,91 @@
+
+<!doctype html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<nav th:fragment="sidebar" class="painel-navegacao w-100">
+
+    <!-- Menu do aluno -->
+    <div th:if="${tipoPainel == 'ALUNO'}">
+
+        <div class="nav flex-column gap-1">
+
+            <a th:href="@{/aluno}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'dashboard'} ? 'active'">
+                <i class="bi bi-house-fill"></i>Dashboard
+            </a>
+
+            <a th:href="@{/treino}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'treino'} ? 'active'">
+                <i class="bi bi-check"></i>Marcar treino
+            </a> 
+            
+            <a th:href="@{/fichas}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'fichas'} ? 'active'">
+                <i class="bi bi-file-earmark-text-fill"></i>Ficha
+            </a>
+
+            <!-- <a th:href="@{/aluno/evolucao}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'evolucao'} ? 'active'">
+                Minha evolução
+            </a> -->
+
+            <a th:href="@{/perfil}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'perfil'} ? 'active'">
+                <i class="bi bi-person-fill"></i>Meu perfil
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Menu do instrutor -->
+    <div th:if="${tipoPainel == 'INSTRUTOR'}">
+
+        <div class="nav flex-column gap-1">
+
+            <a th:href="@{/instrutor}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'dashboard'} ? 'active'">
+                <i class="bi bi-house-fill"></i>Dashboard
+            </a>
+
+            <a th:href="@{/alunos}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'alunos'} ? 'active'">
+                <i class="bi bi-people-fill"></i>Meus alunos
+            </a>
+
+            <a th:href="@{/fichasAlunos}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'fichas'} ? 'active'">
+                <i class="bi bi-file-earmark-text-fill"></i>Gerenciar fichas
+            </a>
+
+            <a th:href="@{/solicitacoes}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'solicitacoes'} ? 'active'">
+                <i class="bi bi-envelope-fill"></i>Solicitacoes
+            </a>
+
+            <a th:href="@{/relatorios}"
+               class="nav-link"
+               th:classappend="${paginaAtiva == 'relatorios'} ? 'active'">
+                <i class="bi bi-bar-chart-fill"></i>Relatórios
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+</body>
+</html>
